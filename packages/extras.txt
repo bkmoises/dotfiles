@@ -1,0 +1,7 @@
+# Formato: identificador | descrição. Os instaladores ficam em extras.py.
+nodejs | Node.js e npm na versão estável mais recente.
+neovim-latest | Neovim na versão estável mais recente.
+fzf-latest | FZF na versão estável mais recente.
+yazi | Gerenciador de arquivos para terminal.
+herdr | Gerenciador de sessões e agentes no terminal.
+frogmouth | Leitor de Markdown para terminal.

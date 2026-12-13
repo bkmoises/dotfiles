@@ -1,0 +1,45 @@
+# Ubuntu (sistema principal e WSL). Formato: pacote-apt | descrição curta
+# Uma entrada por linha. Linhas vazias e comentários são ignorados.
+build-essential | Compiladores e ferramentas para compilar software.
+cargo | Gerenciador de pacotes e builds de Rust.
+npm | Gerenciador de pacotes para Node.js.
+python3 | Interpretador da linguagem Python 3.
+python3-pip | Instalador de bibliotecas Python.
+curl | Transfere dados e consulta APIs via URL.
+make | Executa tarefas descritas em Makefiles.
+neovim | Editor de texto extensível para terminal.
+ssh | Cliente e servidor de conexões SSH.
+tig | Interface de terminal para explorar repositórios Git.
+tmux | Mantém sessões, janelas e painéis de terminal.
+tree | Exibe diretórios em formato de árvore.
+unrar | Extrai arquivos compactados no formato RAR.
+unzip | Extrai arquivos compactados no formato ZIP.
+wget | Baixa arquivos pela linha de comando.
+btop | Monitora processos, CPU, memória, discos e rede.
+diodon | Mantém um histórico da área de transferência no desktop.
+fzf | Seleciona itens com busca aproximada no terminal.
+zsh | Shell interativo para executar comandos e scripts.
+bat | Exibe arquivos com realce de sintaxe.
+lazygit | Interface de terminal para operar repositórios Git.
+gnupg | Criptografa e assina arquivos e mensagens.
+gh | Gerencia repositórios, issues e pull requests do GitHub.
+eza | Lista arquivos e diretórios com cores e metadados.
+snapd | Serviço que instala e gerencia pacotes Snap.
+unar | Extrai arquivos em vários formatos de compactação.
+jq | Filtra e transforma dados JSON no terminal.
+ripgrep | Busca texto rapidamente em arquivos.
+fd-find | Localiza arquivos e diretórios por nome.
+xclip | Acessa a área de transferência do X11 pelo terminal.
+gnome-shell-extensions | Coleção de extensões para o GNOME Shell.
+cmake | Gera e configura builds de projetos de software.
+git | Controla versões e colabora em repositórios de código.
+python3-venv | Cria ambientes virtuais isolados para Python.
+conky-all | Monitora informações do sistema no desktop.
+playerctl | Controla reprodutores de mídia pelo terminal.
+chafa | Exibe imagens no terminal.
+ffmpegthumbnailer | Gera miniaturas de arquivos de vídeo.
+zoxide | Navega rapidamente entre diretórios frequentes.
+libxcb1-dev | Arquivos de desenvolvimento da biblioteca XCB.
+libxcb-image0-dev | Arquivos de desenvolvimento para imagens XCB.
+libxcb-res0-dev | Arquivos de desenvolvimento para recursos XCB.
+libopencv-dev | Bibliotecas de desenvolvimento para visão computacional.

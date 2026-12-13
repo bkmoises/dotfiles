@@ -1,0 +1,9 @@
+# Aplicativos exclusivos do Ubuntu no sistema principal.
+alacritty | Emulador de terminal acelerado por GPU.
+discord | Aplicativo de conversas por texto, voz e vídeo.
+flameshot | Captura e anota imagens da tela.
+ghostty | Emulador de terminal acelerado por GPU.
+gnome-tweaks | Ajusta preferências avançadas do GNOME.
+qbittorrent | Cliente BitTorrent com interface gráfica.
+spotify | Reproduz músicas e podcasts.
+vlc | Reproduz áudio e vídeo em vários formatos.
