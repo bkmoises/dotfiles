@@ -1,11 +1,27 @@
+# ENV
+## GENERAL
+export EDITOR=nvim
+export _ZO_DOCTOR=0
 export HISTFILESIZE=100002
 export HISTSIZE=100000
-export _ZO_DOCTOR=0
+
+## STACKS
+export NVM_DIR="$HOME/.nvm"
+export PYENV_ROOT="$HOME/.pyenv"
+
+## IA
 export CAVEMAN_STATUSLINE_SAVINGS=0
 
-export EDITOR=nvim
-export PYENV_ROOT="$HOME/.pyenv"
-export download="/mnt/c/Users/MoisesAndrade/Downloads"
+## WINDOWS
+export USER_DIR="/mnt/c/Users/MoisesAndrade"
+export DOWNLOADS="$USER_DIR/Downloads"
+export OFFICE="/mnt/c/Program\ Files/Microsoft\ Office/root/Office16"
+
+# PATH
+export PATH="$HOME/.hunk/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="/usr/bin:$PATH"
 
 typeset -U path
 dotfiles_path=()
