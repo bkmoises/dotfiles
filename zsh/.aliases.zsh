@@ -1,13 +1,15 @@
 #!/usr/bin/env zsh
 
-alias fg='frogmouth'
+alias fm='frogmouth'
 alias yy='yazi'
 alias cls='clear'
 alias py='python'
 alias ag='antigravity'
 alias c='claude'
+alias kiro='kiro-cli'
 alias pws='cmd.exe /c start'
 alias excel='/mnt/c/Program\ Files/Microsoft\ Office/root/Office16/EXCEL.EXE'
+alias word='/mnt/c/Program\ Files/Microsoft\ Office/root/Office16/WINWORD.EXE'
 
 # eza - modern ls replacement
 if command -v eza &> /dev/null; then
