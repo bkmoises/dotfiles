@@ -1,0 +1,2 @@
+# Pacotes exclusivos do Ubuntu no WSL.
+wslu | Integra o WSL com o Windows por meio de utilitários como wslview e wslvar.

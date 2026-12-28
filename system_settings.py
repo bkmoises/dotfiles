@@ -30,8 +30,14 @@ def settings_paths():
         ROOT / "btop/btop.conf": config / "btop/btop.conf",
         ROOT / "flamehot/flameshot.ini": config / "flameshot/flameshot.ini",
         ROOT / "ghostty/config.ghostty": config / "ghostty/config.ghostty",
+        ROOT / "herdr/config.toml": config / "herdr/config.toml",
+        ROOT / "herdr/herdr-nvim": config / "herdr/herdr-nvim",
+        config / "herdr/herdr-nvim": config / "herdr-nvim",
+        ROOT / "hunk/config.toml": config / "hunk/config.toml",
         ROOT / "qBittorrent/qBittorrent.conf": config / "qBittorrent/qBittorrent.conf",
         ROOT / "nvim": config / "nvim",
+        ROOT / "starship.toml": config / "starship.toml",
+        ROOT / "yazi": config / "yazi",
         tmux_config: home / ".tmux.conf",
     }
     links.update((ROOT / "zsh" / name, zdot / name) for name in (".zshrc", ".zshenv"))

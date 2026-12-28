@@ -30,6 +30,7 @@ PACKAGE_MANAGERS = {"Ubuntu": "APT", "Arch Linux": "pacman"}
 BASE_MANIFEST = Path(__file__).resolve().parent / "packages" / "base.txt"
 EXTRAS_MANIFEST = BASE_MANIFEST.with_name("extras.txt")
 DESKTOP_MANIFEST = BASE_MANIFEST.with_name("desktop.txt")
+WSL_MANIFEST = BASE_MANIFEST.with_name("wsl.txt")
 ENTER_KEYS = (10, 13)
 
 
@@ -48,12 +49,12 @@ def read_manifest(path):
     return packages
 
 
+def is_wsl():
+    return bool(os.environ.get("WSL_DISTRO_NAME")) or "microsoft" in platform.release().lower()
+
+
 def desktop_enabled(environment):
-    return (
-        environment == ENVIRONMENTS[0]
-        and not os.environ.get("WSL_DISTRO_NAME")
-        and "microsoft" not in platform.release().lower()
-    )
+    return environment == ENVIRONMENTS[0] and not is_wsl()
 
 
 def draw_line(screen, row, text, style=0):
@@ -219,6 +220,8 @@ def run_wizard(screen, dry_run):
                 manifests = [EXTRAS_MANIFEST]
                 if desktop_enabled(environment):
                     manifests.append(DESKTOP_MANIFEST)
+                if environment == ENVIRONMENTS[1]:
+                    manifests.append(WSL_MANIFEST)
                 for manifest in manifests:
                     additions = read_manifest(manifest)
                     if packages.keys() & additions.keys():
@@ -265,6 +268,12 @@ def install_packages(selected, environment=ENVIRONMENTS[1]):
     if not desktop_enabled(environment):
         desktop = read_manifest(DESKTOP_MANIFEST)
         selected = tuple(name for name in selected if name not in desktop)
+    if environment != ENVIRONMENTS[1] or not is_wsl():
+        wsl = read_manifest(WSL_MANIFEST)
+        selected = tuple(name for name in selected if name not in wsl)
+    if not selected:
+        print("Nenhum pacote disponível para este ambiente.")
+        return 0
     release = platform.freedesktop_os_release()
     if release.get("ID") != "ubuntu" and "ubuntu" not in release.get("ID_LIKE", "").split():
         raise ValueError("A instalação com APT requer Ubuntu ou uma distribuição derivada.")

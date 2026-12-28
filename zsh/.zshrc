@@ -143,7 +143,9 @@ zinit light-mode for \
     zdharma-continuum/zinit-annex-rust
 
 ### End of Zinit's installer chunk
-zinit light spaceship-prompt/spaceship-prompt
+if ! command -v starship >/dev/null 2>&1; then
+    zinit light spaceship-prompt/spaceship-prompt
+fi
 zinit light zsh-users/zsh-completions
 ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
@@ -175,5 +177,9 @@ export FZF_CTRL_T_OPTS="
   --layout reverse"
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
 
 
