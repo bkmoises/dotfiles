@@ -185,14 +185,15 @@ def choose_packages(screen, packages, environment, dry_run):
                 return selected
 
 
-def run_wizard(screen, dry_run):
+def run_wizard(screen, dry_run, wsl_sandbox=False):
     try:
         curses.curs_set(0)
     except curses.error:
         pass
 
-    distribution_index = environment_index = 0
-    step = 1
+    distribution_index = 0
+    environment_index = 1 if wsl_sandbox else 0
+    step = 3 if wsl_sandbox else 1
     while True:
         if step == 1:
             choice = menu(
@@ -220,7 +221,7 @@ def run_wizard(screen, dry_run):
                 manifests = [EXTRAS_MANIFEST]
                 if desktop_enabled(environment):
                     manifests.append(DESKTOP_MANIFEST)
-                if environment == ENVIRONMENTS[1]:
+                if environment == ENVIRONMENTS[1] and not wsl_sandbox:
                     manifests.append(WSL_MANIFEST)
                 for manifest in manifests:
                     additions = read_manifest(manifest)
@@ -230,6 +231,8 @@ def run_wizard(screen, dry_run):
                 selected = choose_packages(screen, packages, environment, dry_run)
                 if selected is not None:
                     return distribution, environment, selected
+                if wsl_sandbox:
+                    return None
                 step = 2
                 continue
 
@@ -367,6 +370,8 @@ def main():
     )
     parser.add_argument("--dry-run", action="store_true", help="mostra a seleção sem executar o APT")
     parser.add_argument("--apply-settings", action="store_true", help="aplica as definições do repositório")
+    parser.add_argument("--wsl-sandbox", action="store_true",
+                        help="abre o perfil Ubuntu / WSL sem os pacotes de integração com o Windows")
     args = parser.parse_args()
 
     if args.apply_settings:
@@ -387,7 +392,7 @@ def main():
         return 1
 
     try:
-        result = curses.wrapper(run_wizard, args.dry_run)
+        result = curses.wrapper(run_wizard, args.dry_run, args.wsl_sandbox)
         if result is None:
             print("Preparação cancelada.")
             return 0
