@@ -15,6 +15,7 @@
 !qBittorrent/
 !starship.toml
 !tmux/
+tmux/.tmux/plugins/
 !trigger-cmd/
 !yazi/
 !zsh/
