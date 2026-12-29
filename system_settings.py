@@ -46,8 +46,13 @@ def settings_paths():
         # TPM procura a configuração XDG antes de ~/.tmux.conf.
         links[home / ".tmux.conf"] = xdg_tmux_config
     copies = {
+        ROOT / "agents/AGENTS.md": home / ".agents/AGENTS.md",
         ROOT / "qBittorrent/blue.qbtheme": config / "qBittorrent/blue.qbtheme",
     }
+    copies.update(
+        (source, home / ".agents/skills" / source.name)
+        for source in sorted((ROOT / "agents/skills").iterdir()) if source.is_dir()
+    )
     copies.update(
         (source, home / ".config/trigger-cmd" / source.name)
         for source in sorted((ROOT / "trigger-cmd").iterdir())
